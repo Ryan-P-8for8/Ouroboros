@@ -1,0 +1,1 @@
+A simple rope. I should probably keep it around, might come in handy.
