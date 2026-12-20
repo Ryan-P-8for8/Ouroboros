@@ -12,17 +12,17 @@ class Room
 {
     private:
         
-        std::vector <Actable> contents;
+        std::vector <Actable*> contents;
         std::string name; 
 
     public:
-        Room(const std::string& nombre, const std::vector <Actable>& contents);
+        Room(const std::string& nombre, const std::vector <Actable*>& contents);
         ~Room();
         void PrintInfo();
-        vector<Actable>* GetContents();
+        vector<Actable*> GetContents();
         string GetName();
-        void TakeItem(int dex, vector<Actable>& inventory);
-        void DropItem(int dex, vector<Actable>& inventory);
+        void TakeItem(int dex, vector<Actable*>& inventory);
+        void DropItem(int dex, vector<Actable*>& inventory);
 
 };
 

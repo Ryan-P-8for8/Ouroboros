@@ -12,6 +12,7 @@ Actable::Actable(string name, bool takeable, bool hidden, string description){
     this->takeable = takeable;
     this->hidden = hidden;
     this->description = "Descriptions/" + description;
+    phase = 1;
 
 }
 
@@ -19,6 +20,7 @@ Actable::Actable(string name, bool takeable, string description){
     this->name = name;
     this->takeable = takeable;
     this->description = "Descriptions/" + description;
+    phase = 1;
 }
 
 
@@ -36,6 +38,7 @@ bool Actable::Takeability(){
 
 void Actable::PhaseChange(int change){
     phase = change;
+    cout << "changed: " << phase << endl;
 }
 
 void Actable::GetDescription(){
@@ -45,12 +48,10 @@ void Actable::GetDescription(){
     taker.open(description);
 
     int steps = 1;
+    cout << phase << endl;
     while(!taker.fail() && (steps <= phase)){
         getline(taker, descro);
         steps++;
-        if(taker.fail()){
-            cout << "Didn't open" << endl;
-        }
     }
     
 
@@ -70,5 +71,7 @@ void Actable::GetDescription(){
 }
 
 int Actable::CurrPhase(){
+
     return phase;
+
 }

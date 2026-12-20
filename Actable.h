@@ -12,7 +12,7 @@ class Actable
     private:
         string name;
         bool takeable;
-        int phase = 1;
+        int phase;
         bool hidden = false;
         string description;
 
